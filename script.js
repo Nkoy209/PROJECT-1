@@ -1,5 +1,5 @@
 // ===== Local Storage Key =====
-const STORAGE_KEY = "kofisCornerMartRecords";
+const STORAGE_KEY = "katangaRecords";
 
 // Load saved records from localStorage, or start with an empty array
 let records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -9,6 +9,10 @@ const trackerForm = document.getElementById("tracker-form");
 const formMessage = document.getElementById("form-message");
 const recordsList = document.getElementById("records-list");
 const activeMonthLabel = document.getElementById("active-month-label");
+
+// Form inputs
+const entryTypeSelect = document.getElementById("entry-type");
+const entryCategorySelect = document.getElementById("entry-category");
 
 // Summary elements
 const totalIncomeEl = document.getElementById("total-income");
@@ -23,6 +27,22 @@ const filterType = document.getElementById("filter-type");
 const filterStatus = document.getElementById("filter-status");
 const filterSearch = document.getElementById("filter-search");
 
+// Category options mapped by entry type
+const CATEGORIES_BY_TYPE = {
+  income: [
+    { value: "Sales", label: "Sales" }
+  ],
+  salary: [
+    { value: "Salary", label: "Salary / Payroll" }
+  ],
+  expense: [
+    { value: "Stock", label: "Stock / Inventory" },
+    { value: "Delivery", label: "Delivery" },
+    { value: "Utilities", label: "Utilities" },
+    { value: "Other", label: "Other" }
+  ]
+};
+
 // ===== Helper Functions =====
 function saveRecords() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
@@ -32,14 +52,30 @@ function formatAmount(amount) {
   return amount.toFixed(2);
 }
 
+function updateCategoryOptions() {
+  if (!entryTypeSelect || !entryCategorySelect) return;
+
+  const selectedType = entryTypeSelect.value;
+  const options = CATEGORIES_BY_TYPE[selectedType] || [];
+
+  entryCategorySelect.innerHTML = "";
+
+  options.forEach((opt) => {
+    const optionEl = document.createElement("option");
+    optionEl.value = opt.value;
+    optionEl.textContent = opt.label;
+    entryCategorySelect.appendChild(optionEl);
+  });
+}
+
 // ===== Add New Record =====
 if (trackerForm) {
   trackerForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
     const date = document.getElementById("entry-date").value;
-    const type = document.getElementById("entry-type").value;
-    const category = document.getElementById("entry-category").value;
+    const type = entryTypeSelect.value;
+    const category = entryCategorySelect.value;
     const description = document.getElementById("entry-description").value.trim();
     const amount = parseFloat(document.getElementById("entry-amount").value);
     const status = document.getElementById("entry-status").value;
@@ -62,6 +98,7 @@ if (trackerForm) {
     records.push(newRecord);
     saveRecords();
     trackerForm.reset();
+    updateCategoryOptions();
     formMessage.textContent = "Record added successfully!";
 
     // Clear the confirmation message after 3 seconds
@@ -171,7 +208,7 @@ function renderApp() {
     const infoDiv = document.createElement("div");
     infoDiv.innerHTML = `
       <strong>${record.description}</strong> (${record.category})<br />
-      <span>${record.date} • ${record.type.toUpperCase()} • <strong>${record.status}</strong></span><br />
+      <span>${record.date} &bull; ${record.type.toUpperCase()} &bull; <strong>${record.status}</strong></span><br />
       <span>Amount: <strong>${formatAmount(record.amount)}</strong></span>
     `;
 
@@ -197,7 +234,11 @@ function renderApp() {
   });
 }
 
-// ===== Filter Event Listeners =====
+// ===== Event Listeners =====
+if (entryTypeSelect) {
+  entryTypeSelect.addEventListener("change", updateCategoryOptions);
+}
+
 if (filterMonth) {
   filterMonth.addEventListener("change", renderApp);
   filterType.addEventListener("change", renderApp);
@@ -205,5 +246,6 @@ if (filterMonth) {
   filterSearch.addEventListener("input", renderApp);
 }
 
-// Initial render on page load
+// Initial setup on page load
+updateCategoryOptions();
 renderApp();
