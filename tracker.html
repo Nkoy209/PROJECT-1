@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KATANGA Center page - Expense &amp; Salary Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Shared Header & Navigation Bar -->
+  <header>
+    <h1>KATANGA Center page</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tracker.html">Expense &amp; Salary Tracker</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Summary Totals Section -->
+    <section id="summary">
+      <h2>Financial Overview: <span id="active-month-label">All Months</span></h2>
+      <p class="summary-note">
+        Only records marked <strong>Paid / Completed</strong> are included in the totals below.
+        Pending items remain visible in the list until paid.
+      </p>
+
+      <div class="summary-grid">
+        <article class="summary-card">
+          <h3>Total Income</h3>
+          <p id="total-income">0.00</p>
+        </article>
+        <article class="summary-card">
+          <h3>Operating Expenses</h3>
+          <p id="total-expenses">0.00</p>
+        </article>
+        <article class="summary-card">
+          <h3>Employee Salaries</h3>
+          <p id="total-salaries">0.00</p>
+        </article>
+        <article class="summary-card">
+          <h3>Profit Before Salaries</h3>
+          <p id="profit-before-salaries">0.00</p>
+        </article>
+        <article class="summary-card">
+          <h3>Net Profit After Salaries</h3>
+          <p id="net-profit">0.00</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Add Transaction / Salary Form Section -->
+    <section id="entry-section">
+      <h2>Record Income, Expense, or Salary</h2>
+      <form id="tracker-form">
+        <div class="form-group">
+          <label for="entry-date">Date</label>
+          <input type="date" id="entry-date" name="entry-date" required />
+        </div>
+
+        <div class="form-group">
+          <label for="entry-type">Type</label>
+          <select id="entry-type" name="entry-type" required>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+            <option value="salary">Employee Salary</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="entry-category">Category</label>
+          <select id="entry-category" name="entry-category" required>
+            <option value="Sales">Sales</option>
+            <option value="Stock">Stock / Inventory</option>
+            <option value="Delivery">Delivery</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Salary">Salary</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="entry-description">Description / Employee Name</label>
+          <input
+            type="text"
+            id="entry-description"
+            name="entry-description"
+            placeholder="e.g., Daily counter sales or Ama - Cashier"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="entry-amount">Amount</label>
+          <input
+            type="number"
+            id="entry-amount"
+            name="entry-amount"
+            min="0.01"
+            step="0.01"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="entry-status">Status</label>
+          <select id="entry-status" name="entry-status">
+            <option value="Paid"> Paid</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
+
+        <button type="submit">Add Record</button>
+        <p id="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Filter Controls Section -->
+    <section id="filter-section">
+      <h2>Filter Records</h2>
+      <div class="filter-controls">
+        <div class="form-group">
+          <label for="filter-month">Filter by Month</label>
+          <select id="filter-month" name="filter-month">
+            <option value="all">All Months</option>
+            <option value="2026-01">January 2027</option>
+            <option value="2026-02">February 2027</option>
+            <option value="2026-03">March 2027</option>
+            <option value="2026-04">April 2027</option>
+            <option value="2026-05">May 2027</option>
+            <option value="2026-06">June 2027</option>
+            <option value="2026-07">July 2027</option>
+            <option value="2026-08">August 2027</option>
+            <option value="2026-09">September 2027</option>
+            <option value="2026-10">October 2027</option>
+            <option value="2026-11">November 2027</option>
+            <option value="2026-12">December 2026</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filter-type">Filter by Type</label>
+          <select id="filter-type" name="filter-type">
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+            <option value="salary">Employee Salary</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filter-status">Filter by Status</label>
+          <select id="filter-status" name="filter-status">
+            <option value="all">All</option>
+            <option value="Paid"> Completed</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filter-search">Search Description or Category</label>
+          <input
+            type="search"
+            id="filter-search"
+            name="filter-search"
+            placeholder="Type to search..."
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Recorded Entries Section -->
+    <section id="records-section">
+      <h2>Recorded Entries</h2>
+      <ul id="records-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2027 KATANGA Center page.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
