@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KATANGA Center page - Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+    <h1>KATANGA Center page</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tracker.html">Expense & Salary Tracker</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero">
+      <h2>Business Hub</h2>
+      <p>
+        Serving the hall with fresh daily essentials in one simple place.
+      </p>
+
+           </section>
+
+    
+    <section id="highlights">
+      <h2>What This Site Manages</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Daily Income & Expenses</h3>
+          <p>Log sales, restocking costs, deliveries, and utility bills easily.</p>
+        </article>
+        <article class="card">
+          <h3>Employee Salaries</h3>
+          <p>Track staff pay, pay dates, and whether salaries are paid or pending.</p>
+        </article>
+        <article class="card">
+          <h3>Quick Filtering</h3>
+          <p>Filter records by category or status to see where your money goes.</p>
+        </article>
+      </div>
+    </section>
+
+   
+    <section id="contact">
+      <h2>Contact or Supplier Inquiry</h2>
+      <form id="contact-form">
+        <div class="form-group">
+          <label for="contact-name">Full Name</label>
+          <input type="text" id="contact-name" name="contact-name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="contact-email">Email Address</label>
+          <input type="email" id="contact-email" name="contact-email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="contact-message" rows="4" required></textarea>
+        </div>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
